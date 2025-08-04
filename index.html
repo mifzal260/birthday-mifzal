@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+<title>Happy Birthday MIFZAL</title>
+<style>
+  @keyframes glow {
+  0% { text-shadow: 0 0 5px #fff, 0 0 10px #c084fc, 0 0 20px #c084fc; }
+  50% { text-shadow: 0 0 10px #fff, 0 0 20px #a855f7, 0 0 30px #a855f7; }
+  100% { text-shadow: 0 0 5px #fff, 0 0 10px #c084fc, 0 0 20px #c084fc; }
+}
+
+#typing-text {
+  overflow: hidden;
+  border-right: .15em solid purple;
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: .05em;
+  animation: typing 3.5s steps(30, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: purple; }
+}
+</style>
+ 
+<!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+  }
+</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    body {
+      background-image: url('pink.png');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      display: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-center">
+ 
+  <!--introscreen -->
+  <div id="introScreen" class="fixed inset-0 bg-pink-100 flex items-center justify-center z-50 animate__animated animate__fadeOut hidden">
+  <h1 class="text-4xl font-bold text-purple-600">🎈 Selamat Datang 🎈</h1>
+</div>
+ 
+  <!-- Butang Toggle Dark Mode -->
+<div class="fixed top-4 right-4 z-50">
+  <button id="toggleTheme" class="bg-white dark:bg-gray-800 text-purple-600 dark:text-yellow-400 px-4 py-2 rounded-full shadow hover:shadow-lg transition duration-300">
+    🌙 Dark
+  </button>
+</div>
+
+  <!-- Fireworks -->
+  <canvas id="fireworksCanvas"></canvas>
+
+
+ <!-- Slide Password -->
+<div id="slidePassword" class="flex flex-col items-center justify-center min-h-screen">
+  <div id="kotakPassword" class="bg-white rounded-xl border-4 border-purple-300 p-6 shadow-xl w-[90%] max-w-md text-center">
+
+    <h1 class="text-xl text-gray-800 mb-4">🔐 Masukkan Password</h1>
+
+    <div class="relative w-full mb-4">
+      <input type="password" id="passwordInput"
+             class="w-full px-4 py-2 border border-gray-300 rounded-lg pr-10"
+             placeholder="Contoh: mifzal" />
+      <span class="absolute inset-y-0 right-3 flex items-center cursor-pointer" onclick="togglePassword()">
+        <svg id="iconMata" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" class="w-5 h-5 text-purple-600">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7
+                   c-1.274 4.057-5.065 7-9.542 7S3.732 16.057 2.458 12z" />
+        </svg>
+      </span>
+    </div>
+
+    <button onclick="semakPassword()" 
+            class="py-2 px-6 bg-purple-600 text-white rounded hover:bg-purple-800 transition">
+      Masuk
+    </button>
+
+    <p id="passwordMessage" class="mt-3 text-red-500 font-medium hidden">Buat sampai betul 😅</p>
+
+  </div>
+</div>
+
+  <script>
+  function togglePassword() {
+    const input = document.getElementById("passwordInput");
+    const icon = document.getElementById("iconMata");
+    if (input.type === "password") {
+      input.type = "text";
+      icon.innerHTML = `
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.269-2.943-9.543-7
+             a10.05 10.05 0 011.92-3.368m3.159-2.43a9.99 9.99 0 018.488-.71m3.436 2.436
+             A10.05 10.05 0 0121.543 12c-1.274 4.057-5.065 7-9.543 7a9.953 9.953 0 01-3.21-.535" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      `;
+    } else {
+      input.type = "password";
+      icon.innerHTML = `
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7
+             c-1.274 4.057-5.065 7-9.542 7S3.732 16.057 2.458 12z" />
+      `;
+    }
+  }
+
+  function semakPassword() {
+    const input = document.getElementById("passwordInput").value;
+    const mesej = document.getElementById("passwordMessage");
+    const kotak = document.getElementById("kotakPassword");
+    const buzzAudio = document.getElementById("buzzAudio");
+
+    const passwordBetul = ["mifzal"];
+
+    if (passwordBetul.includes(input.trim().toLowerCase())) {
+      alert("✅ Selamat Datang Mifzal 🎉");
+      document.getElementById("slidePassword").style.display = "none";
+      document.getElementById("slide1").style.display = "flex";
+    } else {
+      // ❌ Password salah
+      mesej.classList.remove("hidden");
+
+      // 🔄 Shake animasi
+      kotak.classList.add("animate__animated", "animate__shakeX");
+      setTimeout(() => {
+        kotak.classList.remove("animate__animated", "animate__shakeX");
+      }, 1000);
+
+      // 🔊 Bunyi buzz
+      if (buzzAudio) {
+        buzzAudio.currentTime = 0;
+        buzzAudio.play();
+      }
+
+      // 📳 Getaran telefon
+      if (navigator.vibrate) {
+        navigator.vibrate([150, 100, 150]);
+      }
+    }
+  }
+</script>
+
+
+
+  <!-- Slide 1: Intro -->
+<!-- Slide 1: Intro -->
+<div id="slide1" class="hidden flex flex-col items-center">
+ <div id="kotakPassword" class="bg-white dark:bg-gray-900 text-gray-800 dark:text-white rounded-xl border-4 border-purple-300 p-6 shadow-xl w-full max-w-md text-center">
+
+    <h2 id="typing-text" class="text-xl text-gray-800 mb-2">Happy Birthday</h2>
+    <h3 class="text-2xl font-bold text-purple-600 break-words leading-snug animate__animated animate__pulse animate__infinite" style="animation: glow 2s infinite;">
+      MIFZAL
+    </h3>
+    <img src="kek3.png" alt="Kek Hari Jadi"
+        class="w-40 mx-auto mb-4 animate__animated animate__bounce" />
+    <button onclick="bukaHadiah()" 
+            class="py-3 px-6 bg-purple-600 text-white rounded-lg shadow-lg hover:shadow-xl hover:brightness-110 transition animate__animated animate__heartBeat animate__infinite">
+      Nextt
+    </button>
+  </div>
+</div>
+
+</div>
+
+
+  <!-- Slide 2: Kejutan -->
+  <div id="slide2" class="hidden bg-purple-700 bg-opacity-70 p-6 rounded-xl shadow-lg max-w-md text-white animate__animated animate__fadeInDown">
+    <img src="kek3.png" class="w-28 mx-auto mb-4 animate__animated animate__tada" />
+    <h1 class="text-2xl font-bold mb-3">🎉 Kejutan untuk MIFZAL 🎉</h1>
+    <p class="text-lg leading-relaxed">
+      Semoga hari jadi Mifzal dipenuhi dengan senyuman, tawa, dan kenangan manis.<br>
+      Moga berjaya dalam apa jua yang diimpikan dan menjadi insan hebat yang membahagiakan semua.  
+      <br><br>Selamat Hari Lahir! 🎂🎈
+    </p>
+    <button onclick="ulang()" class="mt-6 px-5 py-2 bg-white text-purple-700 font-semibold rounded-full hover:bg-gray-200 transition">
+      🔄 Kembali
+    </button>
+  </div>
+
+  <!-- Lagu -->
+  <audio id="lagu">
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="buzzAudio">
+  <source src="buzz.mp3" type="audio/mpeg" />
+</audio>
+  <script>
+    const lagu = document.getElementById('lagu');
+
+    function bukaHadiah() {
+      document.getElementById("slide1").style.display = "none";
+      document.getElementById("slide2").style.display = "block";
+      document.getElementById("fireworksCanvas").style.display = "block";
+
+      // Fade in audio
+      lagu.volume = 0;
+      lagu.play();
+      let volume = 0;
+      const fadeIn = setInterval(() => {
+        if (volume < 1) {
+          volume += 0.02;
+          lagu.volume = volume;
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 200);
+
+      // Letupan bunga api berturut-turut
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          spawnFireworks();
+        }, i * 300);
+      }
+    }
+
+    function ulang() {
+      window.location.reload();
+    }
+
+    // Fireworks animation
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+
+    function Firework(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.radius = 2;
+      this.color = color;
+      this.velocity = {
+        x: (Math.random() - 0.5) * 6,
+        y: (Math.random() - 0.5) * 6
+      };
+      this.alpha = 1;
+
+      this.draw = function () {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      };
+
+      this.update = function () {
+        this.x += this.velocity.x;
+        this.y += this.velocity.y;
+        this.alpha -= 0.01;
+        this.draw();
+      };
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((particle, i) => {
+        if (particle.alpha <= 0) {
+          particles.splice(i, 1);
+        } else {
+          particle.update();
+        }
+      });
+    }
+
+    function spawnFireworks() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height / 2;
+      const colors = ["#ff2d95", "#f5c542", "#42f59e", "#42a7f5", "#d742f5"];
+      for (let i = 0; i < 40; i++) {
+        particles.push(new Firework(x, y, colors[Math.floor(Math.random() * colors.length)]));
+      }
+    }
+
+    setInterval(spawnFireworks, 1000);
+    animate();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+    
+    // Confetti ringan semasa slide1 muncul
+function confettiIntro() {
+  confetti({
+    particleCount: 50,
+    spread: 60,
+    origin: { y: 0.6 }
+  });
+}
+
+window.addEventListener("load", () => {
+  if (document.getElementById("slide1").style.display === "flex") {
+    confettiIntro();
+  }
+});
+  </script>
+  <script>
+  const toggleBtn = document.getElementById("toggleTheme");
+
+  // Simpan tema dalam localStorage
+  const currentTheme = localStorage.getItem("theme");
+  if (currentTheme === "dark") {
+    document.documentElement.classList.add("dark");
+    toggleBtn.innerText = "☀️ Light";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    document.documentElement.classList.toggle("dark");
+
+    if (document.documentElement.classList.contains("dark")) {
+      toggleBtn.innerText = "☀️ Light";
+      localStorage.setItem("theme", "dark");
+    } else {
+      toggleBtn.innerText = "🌙 Dark";
+      localStorage.setItem("theme", "light");
+    }
+  });
+</script>
+<script>
+  window.addEventListener("load", () => {
+    const intro = document.getElementById("introScreen");
+    intro.classList.remove("hidden"); // Tunjuk intro
+    setTimeout(() => {
+      intro.classList.add("animate__fadeOut");
+      setTimeout(() => {
+        intro.style.display = "none"; // Sembunyikan selepas animasi
+      }, 1000);
+    }, 10000); // Tahan selama 2 saat
+  });
+</script>
+
+</body>
+</html>
