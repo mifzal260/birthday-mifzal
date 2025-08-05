@@ -1,6 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <style>
+  /* Toggle button */
+  #chatbotToggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  /* Chatbot window */
+  #chatbot {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    height: 400px;
+    background: white;
+    border: 2px solid #9333ea;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+  }
+  #chatbotHeader {
+    background: #9333ea;
+    color: white;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #chatbotMessages {
+    flex: 1;
+    padding: 8px;
+    overflow-y: auto;
+    background: #f9f9f9;
+  }
+  .msg { margin: 6px 0; }
+  .userMsg { text-align: right; color: #4a4a4a; }
+  .botMsg { text-align: left; color: #333; }
+  #chatbotInput {
+    display: flex;
+    border-top: 1px solid #ddd;
+  }
+  #chatbotInput input {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+  }
+  #chatbotInput button {
+    border: none;
+    background: #9333ea;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+</style>
+
+ <style>
+  /* Butterfly flapping wings */
+  @keyframes flap {
+    0%, 100% { transform: scaleY(1) }
+    50%      { transform: scaleY(0.7) }
+  }
+  /* Butterfly movement from bottom to top */
+  @keyframes floatUp {
+    0%   { transform: translateY(0) }
+    100% { transform: translateY(-120vh) }
+  }
+  .butterfly {
+    position: absolute;
+    bottom: -50px;
+    width: 40px;
+    height: 40px;
+    background: url('rama.png') no-repeat center/contain;
+    pointer-events: auto;
+    animation: flap 0.5s ease-in-out infinite,
+               floatUp linear infinite;
+  }
+</style>
+
   <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 
@@ -64,6 +155,15 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-center min-h-screen text-center">
+
+  <!-- Loading Screen -->
+<div id="loadingScreen" class="fixed inset-0 bg-pink-200 flex items-center justify-center z-[100]">
+  <div class="text-center animate__animated animate__fadeInDown">
+    <p class="text-2xl font-bold text-purple-700"></p>
+    <div class="mt-4 w-16 h-16 border-4 border-purple-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+  </div>
+</div>
+
  
   <!--introscreen -->
   <div id="introScreen" class="fixed inset-0 bg-pink-100 flex items-center justify-center z-50 animate__animated animate__fadeOut hidden">
@@ -85,12 +185,12 @@
 <div id="slidePassword" class="flex flex-col items-center justify-center min-h-screen">
   <div id="kotakPassword" class="bg-white rounded-xl border-4 border-purple-300 p-6 shadow-xl w-[90%] max-w-md text-center">
 
-    <h1 class="text-xl text-gray-800 mb-4">🔐 Masukkan Password</h1>
+    <h1 class="text-xl text-gray-800 mb-4">Please Enter Your Password 🔐</h1>
 
     <div class="relative w-full mb-4">
       <input type="password" id="passwordInput"
              class="w-full px-4 py-2 border border-gray-300 rounded-lg pr-10"
-             placeholder="Contoh: mifzal" />
+             placeholder="" />
       <span class="absolute inset-y-0 right-3 flex items-center cursor-pointer" onclick="togglePassword()">
         <svg id="iconMata" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
              stroke="currentColor" class="w-5 h-5 text-purple-600">
@@ -182,6 +282,19 @@
 <div id="slide1" class="hidden flex flex-col items-center">
  <div id="kotakPassword" class="bg-white dark:bg-gray-900 text-gray-800 dark:text-white rounded-xl border-4 border-purple-300 p-6 shadow-xl w-full max-w-md text-center">
 
+<script>
+const text = "Happy Birthday MIFZAL 🎂";
+let i = 0;
+function type() {
+  if (i < text.length) {
+    document.getElementById("typing-text").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 100);
+  }
+}
+type();
+</script>
+
     <h2 id="typing-text" class="text-xl text-gray-800 mb-2">Happy Birthday</h2>
     <h3 class="text-2xl font-bold text-purple-600 break-words leading-snug animate__animated animate__pulse animate__infinite" style="animation: glow 2s infinite;">
       MIFZAL
@@ -194,6 +307,14 @@
     </button>
   </div>
 </div>
+<button onclick="tanyaBot()" 
+        class="mt-4 py-2 px-6 bg-indigo-600 text-white rounded shadow hover:bg-indigo-700">
+  ChatBox 🤖
+</button>
+
+<!-- Butterfly Container -->
+<div id="butterflyContainer" class="pointer-events-none"></div>
+
 
 </div>
 
@@ -364,9 +485,92 @@ window.addEventListener("load", () => {
       setTimeout(() => {
         intro.style.display = "none"; // Sembunyikan selepas animasi
       }, 1000);
-    }, 10000); // Tahan selama 2 saat
+    }, 100); // Tahan selama 2 saat
   });
 </script>
+<script>
+document.addEventListener("click", function (e) {
+  const emoji = ["🎉", "🎈", "🥳", "🎂", "✨"];
+  const span = document.createElement("span");
+  span.innerText = emoji[Math.floor(Math.random() * emoji.length)];
+  span.style.position = "absolute";
+  span.style.left = e.pageX + "px";
+  span.style.top = e.pageY + "px";
+  span.style.fontSize = "24px";
+  span.style.animation = "emoji-pop 1s ease-out forwards";
+  document.body.appendChild(span);
+  setTimeout(() => span.remove(), 1000);
+});
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes emoji-pop {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(1.8) translateY(-100px); opacity: 0; }
+}
+`;
+document.head.appendChild(style);
+</script>
+<script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loading = document.getElementById("loadingScreen");
+    loading.classList.add("animate__fadeOut");
+    setTimeout(() => loading.remove(), 1000);
+  }, 3000); // 5 saat
+});
+</script>
+<script>
+(function() {
+  const container = document.getElementById('butterflyContainer');
+  const total = 20;  // jumlah kupu-kupu
+
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement('div');
+    b.className = 'butterfly';
+
+    // rawak horizontal posisi (0%–100% lebar)
+    const left = Math.random() * 100;
+    b.style.left = left + 'vw';
+
+    // set random speed & delay
+    const dur = 8 + Math.random() * 5;   // 8–13s
+    const delay = Math.random() * 5;     // 0–5s
+    b.style.animationDuration = `0.5s, ${dur}s`;
+    b.style.animationDelay    = `0s, ${delay}s`;
+
+    // kalau klik/touch, buang kupu-kupu
+    b.addEventListener('click', () => b.remove());
+    b.addEventListener('touchstart', () => b.remove());
+
+    container.appendChild(b);
+  }
+})();
+</script>
+<script>
+function tanyaBot() {
+  // Buka prompt untuk dapat soalan
+  const soalan = prompt("Tanya MifzalBot...");
+  if (!soalan) return;  // kalau tekan Cancel atau kosong, berhenti
+
+  // Ringkasan logik jawapan
+  let jawapan = "Maaf, saya tak faham. Cuba soalan lain?";
+  const q = soalan.toLowerCase();
+
+  if (q.includes("nama"))         jawapan = "nama saya: MIFZAL MIKHAIL BIN NORHEZRULSHAM.";
+  else if (q.includes("umur"))     jawapan = "Umur saya baru beberapa minggu hidup 😉.";
+  else if (q.match(/hari jadi/))   jawapan = "Hari jadi saya pada 2 september! 🎉";
+  else if (q.includes("suka"))     jawapan = "Saya suka buat coding.";
+  else if (q.includes("selamat"))  jawapan = "Terima kasih atas ucapan! 😊";
+
+  // Papar jawapan
+  alert(jawapan);
+}
+</script>
+
+
+
+
 
 </body>
 </html>
